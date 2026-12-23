@@ -752,9 +752,20 @@ VoxEditor::VoxEditor (VoxProcessor& p) : juce::AudioProcessorEditor (p)
     addAndMakeVisible (*content);
 
     setResizable (true, true);
-    setResizeLimits (designWidth * 4 / 5, designHeight * 4 / 5, designWidth * 3 / 2, designHeight * 3 / 2);
+    setResizeLimits (designWidth / 2, designHeight / 2, designWidth * 3 / 2, designHeight * 3 / 2);
     getConstrainer()->setFixedAspectRatio (static_cast<double> (designWidth) / designHeight);
-    setSize (designWidth, designHeight);
+
+    // Open at a size that fits the screen (the design is 1100 x 998, taller than many laptop displays).
+    double scale = 1.0;
+
+    if (auto* display = juce::Desktop::getInstance().getDisplays().getPrimaryDisplay())
+    {
+        const auto area = display->userArea;
+        scale = juce::jmin (1.0, (area.getHeight() - 90.0) / designHeight, (area.getWidth() - 40.0) / designWidth);
+        scale = juce::jmax (0.5, scale);
+    }
+
+    setSize (juce::roundToInt (designWidth * scale), juce::roundToInt (designHeight * scale));
 }
 
 VoxEditor::~VoxEditor()
