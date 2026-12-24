@@ -3,6 +3,7 @@
 #include "FactoryPresets.h"
 #include "VoiceEngines.h"
 #include "UI/Widgets.h"
+#include "UI/EpinoxBrand.h"
 #include <juce_audio_formats/juce_audio_formats.h>
 
 #if EPINOX_HAS_LOGO
@@ -275,8 +276,8 @@ public:
     {
         const auto area = getLocalBounds().toFloat();
 
-        g.setGradientFill (juce::ColourGradient (juce::Colour (0xff010304), 0.0f, 0.0f,
-                                                 juce::Colour (0xff03120d), 0.0f, area.getBottom(), false));
+        g.setGradientFill (juce::ColourGradient (juce::Colour (0xff06080a), 0.0f, 0.0f,
+                                                 juce::Colour (0xff07110c), 0.0f, area.getBottom(), false));
         g.fillAll();
 
         g.setGradientFill (juce::ColourGradient (neon.withAlpha (0.11f), area.getRight() * 0.75f, 0.0f,
@@ -292,29 +293,9 @@ public:
         for (int y = 0; y < getHeight(); y += 44)
             g.drawHorizontalLine (y, 0.0f, area.getRight());
 
-        // Header
-        float titleX = 20.0f;
-
-        if (logo.isValid())
-        {
-            g.drawImage (logo, juce::Rectangle<float> (20.0f, 8.0f, 48.0f, 48.0f), juce::RectanglePlacement::centred);
-            titleX = 82.0f;
-        }
-        else
-        {
-            g.setFont (juce::Font (juce::FontOptions (26.0f, juce::Font::bold)).withExtraKerningFactor (0.22f));
-            g.setColour (text);
-            g.drawText ("EPINOX", juce::Rectangle<float> (20.0f, 14.0f, 160.0f, 36.0f), juce::Justification::centredLeft);
-            g.setColour (neon.withAlpha (0.5f));
-            g.fillRect (174.0f, 18.0f, 1.5f, 28.0f);
-            titleX = 190.0f;
-        }
-
-        g.setFont (juce::Font (juce::FontOptions (24.0f, juce::Font::bold)).withExtraKerningFactor (0.2f));
-        g.setColour (neon.withAlpha (0.25f));
-        g.drawText ("VOX ENGINE", juce::Rectangle<float> (titleX + 1.0f, 15.0f, 260.0f, 34.0f), juce::Justification::centredLeft);
-        g.setColour (neon);
-        g.drawText ("VOX ENGINE", juce::Rectangle<float> (titleX, 14.0f, 260.0f, 34.0f), juce::Justification::centredLeft);
+        // Header: logo EPINOX + VOX ENGINE em letras finas, mesma largura e mesma base (EpinoxBrand.h, igual nos plugins Epinox)
+        g.setColour (juce::Colours::white);
+        epinox::brand::drawHeader (g, logo, { 20.0f, 9.0f, 148.0f, 46.0f }, "VOX", "ENGINE", 1.0f);
 
         auto presetBox = presetLabel.getBounds().toFloat().expanded (4.0f, 0.0f);
         g.setColour (juce::Colour (0xff060c0a));

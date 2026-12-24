@@ -6,13 +6,14 @@ namespace epinox
 {
 namespace colours
 {
-    inline const juce::Colour bg      { 0xff03060a };
-    inline const juce::Colour panel   { 0xff09110f };
-    inline const juce::Colour neon    { 0xff2bffa0 };
-    inline const juce::Colour neonDim { 0xff0f6b45 };
-    inline const juce::Colour cyan    { 0xff30e8ff };
-    inline const juce::Colour text    { 0xffd6fff0 };
-    inline const juce::Colour textDim { 0xff6f9d8d };
+    // v0.19.4: preto profundo + verde neon, igual aos outros plugins Epinox (cyan agora e um verde-agua)
+    inline const juce::Colour bg      { 0xff06080a };
+    inline const juce::Colour panel   { 0xff0d1114 };
+    inline const juce::Colour neon    { 0xff39ff6a };
+    inline const juce::Colour neonDim { 0xff1d7a3d };
+    inline const juce::Colour cyan    { 0xff2fe0a8 };
+    inline const juce::Colour text    { 0xffe8efe9 };
+    inline const juce::Colour textDim { 0xff7f8c86 };
     inline const juce::Colour warn    { 0xffffb020 };
     inline const juce::Colour danger  { 0xffff3d5a };
 }

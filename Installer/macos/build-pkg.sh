@@ -53,6 +53,6 @@ productbuild --synthesize \
 
 productbuild --distribution "$WORK/distribution.xml" \
              --package-path "$WORK" \
-             "$OUT/EPINOX-VOX-ENGINE-$VERSION.pkg"
+             "$OUT/EPINOX-VOX-ENGINE-v$VERSION-Mac.pkg"
 
-echo "Created $OUT/EPINOX-VOX-ENGINE-$VERSION.pkg"
+echo "Created $OUT/EPINOX-VOX-ENGINE-v$VERSION-Mac.pkg"

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.4 — 2026-12-24
+Marca nova, no padrão do SHUTTER FX e do MOTION FX. Som, presets e parâmetros iguais à 0.19.3. Build e instalador para Windows e Mac.
+- Cabeçalho: logo **EPINOX** (imagem embutida, `Assets/Logo/epinox_logo.png`) e, ao lado, **VOX ENGINE** em letras finas e geométricas, com a mesma largura, a mesma altura e a mesma base do EPINOX (ENGINE em verde neon).
+- Cores: preto + verde neon dos plugins Epinox (`#39ff6a`, fundo `#06080a`); o ciano virou verde-água (`#2fe0a8`). Avisos (amarelo/vermelho) não mudaram.
+- Marca num arquivo compartilhado entre os plugins Epinox (`Source/UI/EpinoxBrand.h`).
+- Instaladores com a versão no nome: `EPINOX-VOX-ENGINE-v0.19.4-Windows-Setup.exe` e `EPINOX-VOX-ENGINE-v0.19.4-Mac.pkg`.
+- `Tests/UiSnapshot.cpp` (opcional, `-DEPINOX_BUILD_SNAPSHOT=ON`): imagem da interface sem abrir um DAW.
+- Não testado: no Ableton e num Mac real.
+
 ## 0.19.3 — 2026-12-24
 Corrige o fechamento do Ableton no Windows ao abrir o plugin (o problema que a 0.19.2 tentava rastrear com o log). Som, presets, parâmetros e aparência iguais à 0.19.2. Instaladores para Windows e Mac.
 - Causa (confirmada nos relatórios de crash do Ableton Live 12.0.1 de 23 e 24/12, com VOX ENGINE 0.19.0 e 0.19.2): o JUCE 8 desenha a janela com Direct2D; com o driver de vídeo antigo do PC (NVIDIA GT 750M, driver 353.62 de 2015) o driver quebra em `nvwgf2umx.dll` segundos depois de abrir o plugin e leva o Ableton junto. A mesma causa derrubava o EPINOX MIDI, o MOTION FX e o TEXTURE FX.

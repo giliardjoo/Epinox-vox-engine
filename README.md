@@ -19,9 +19,9 @@ On GitHub, every push builds Windows and macOS (`.github/workflows/build.yml`) a
 
 Every push to `main` builds both platforms on GitHub (Actions tab) and produces:
 
-- **Windows:** `EPINOX-VOX-ENGINE-Setup-<version>.exe` (Inno Setup, `Installer/windows`). It installs the VST3 into
+- **Windows:** `EPINOX-VOX-ENGINE-v<version>-Windows-Setup.exe` (Inno Setup, `Installer/windows`). It installs the VST3 into
   `C:\Program Files\Common Files\VST3`, the standalone app into Program Files, and never asks to restart Windows.
-- **macOS:** `EPINOX-VOX-ENGINE-<version>.pkg` (`Installer/macos`), with VST3, Audio Unit and standalone app. It is not
+- **macOS:** `EPINOX-VOX-ENGINE-v<version>-Mac.pkg` (`Installer/macos`), with VST3, Audio Unit and standalone app. It is not
   notarized yet, so macOS asks for a confirmation the first time (System Settings, Privacy and Security, Open Anyway).
 
 To download: GitHub, Actions tab, open the latest run, scroll to Artifacts, download `EPINOX-VOX-ENGINE-<version>-Windows-Installer`
