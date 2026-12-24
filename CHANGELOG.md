@@ -5,6 +5,7 @@ Pacote techno: 30 presets novos (total 765). Som, parâmetros e os 735 presets a
 - Melodic Techno (9: "MT ..."), Peak Time Techno (7: "PT ...", com acid), Hard Techno (7: "HT ...", com industrial e hardgroove) e Hypnotic Techno (7: "HY", "MIN" e "DUB"). Cada um tem a sua frase e aparece no submenu do gênero.
 - Usam chop, robot/grain, distorção, LFO sincronizado (filtro, pitch, formante, volume), reverb/delay e ducking.
 - Teste novo `EpinoxPresetTest` (roda no CI com os outros): confere os 765 presets contra os parâmetros reais (IDs, faixas, números inteiros nas escolhas, nomes únicos, frase preenchida); 0 falhas.
+- Downloads do GitHub (artefatos) com "v" antes da versão: `EPINOX-VOX-ENGINE-v0.20.0-Windows-Installer` e `EPINOX-VOX-ENGINE-v0.20.0-Mac-Installer`.
 - Não testado: no Ableton e num Mac real.
 
 ## 0.19.4 — 2026-12-24
