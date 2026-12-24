@@ -41,7 +41,7 @@ automatically. Without it the header shows a plain text wordmark.
 | 2 | Audio engine: Vocal Chop, Transform, Effects, Spatial, Mix | done, validated by numerical tests |
 | 3 | Vocal generation (GENERATE), offline synthesis | done, validated by numerical tests |
 | 4 | Musical intelligence: Key and Scale, chord-tone melodies, tonic resolution | done, validated by numerical tests |
-| 5 | 735 factory presets that generate their own vocal | done |
+| 5 | 765 factory presets that generate their own vocal (30 in the techno pack) | done |
 | 6 | Commercial parameter document, licensing | not started |
 
 What is real today:

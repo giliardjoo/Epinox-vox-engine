@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.22)
 # Link the Microsoft runtime statically so the plugin loads on any Windows PC, without the VC++ redistributable.
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
-project(EPINOX_VOX_ENGINE VERSION 0.19.4 LANGUAGES C CXX)
+project(EPINOX_VOX_ENGINE VERSION 0.20.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -93,6 +93,13 @@ if(EPINOX_BUILD_TESTS)
     target_compile_definitions(EpinoxServiceTest PRIVATE JUCE_USE_CURL=0 JUCE_WEB_BROWSER=0 JUCE_MODAL_LOOPS_PERMITTED=1)
     target_link_libraries(EpinoxServiceTest PRIVATE juce::juce_events juce::juce_recommended_config_flags)
     add_test(NAME generation_service COMMAND EpinoxServiceTest)
+
+    juce_add_console_app(EpinoxPresetTest PRODUCT_NAME "EpinoxPresetTest")
+    target_sources(EpinoxPresetTest PRIVATE Tests/FactoryPresetsTest.cpp)
+    target_include_directories(EpinoxPresetTest PRIVATE Source)
+    target_compile_definitions(EpinoxPresetTest PRIVATE JUCE_USE_CURL=0 JUCE_WEB_BROWSER=0)
+    target_link_libraries(EpinoxPresetTest PRIVATE juce::juce_audio_processors juce::juce_recommended_config_flags)
+    add_test(NAME factory_presets COMMAND EpinoxPresetTest)
 endif()
 
 # --- Image of the interface (optional, development): cmake -DEPINOX_BUILD_SNAPSHOT=ON
