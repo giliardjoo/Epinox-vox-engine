@@ -1,4 +1,5 @@
 #include "PluginEditor.h"
+#include "DiagLog.h"
 #include "FactoryPresets.h"
 #include "VoiceEngines.h"
 #include "UI/Widgets.h"
@@ -746,9 +747,11 @@ private:
 //==============================================================================
 VoxEditor::VoxEditor (VoxProcessor& p) : juce::AudioProcessorEditor (p)
 {
+    epinox::diag::log ("editor: start");
     setLookAndFeel (&laf);
 
     content = std::make_unique<VoxContent> (p);
+    epinox::diag::log ("editor: content built");
     addAndMakeVisible (*content);
 
     setResizable (true, true);
@@ -766,6 +769,7 @@ VoxEditor::VoxEditor (VoxProcessor& p) : juce::AudioProcessorEditor (p)
     }
 
     setSize (juce::roundToInt (designWidth * scale), juce::roundToInt (designHeight * scale));
+    epinox::diag::log ("editor: ready, scale " + juce::String (scale));
 }
 
 VoxEditor::~VoxEditor()

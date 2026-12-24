@@ -1,4 +1,5 @@
 #include "PluginProcessor.h"
+#include "DiagLog.h"
 #include "PluginEditor.h"
 #include <algorithm>
 
@@ -61,6 +62,8 @@ VoxProcessor::VoxProcessor()
       apvts (*this, nullptr, "STATE", epinox::createLayout()),
       presets (apvts)
 {
+    epinox::diag::installCrashHandler();
+    epinox::diag::log ("processor created");
     gainParam = apvts.getRawParameterValue (epinox::pid::outGain);
 
     for (auto& s : scope)
@@ -125,6 +128,7 @@ epinox::dsp::EngineParams VoxProcessor::readParams() const
 
 void VoxProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
+    epinox::diag::log ("prepareToPlay " + juce::String (sampleRate) + " Hz, block " + juce::String (samplesPerBlock));
     const bool rateChanged = std::abs (sampleRate - currentSampleRate) > 0.5;
     currentSampleRate = sampleRate;
 
@@ -161,6 +165,11 @@ bool VoxProcessor::isBusesLayoutSupported (const BusesLayout& layouts) const
 void VoxProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
 {
     juce::ScopedNoDenormals noDenormals;
+
+    static std::atomic<bool> firstBlock { true };
+
+    if (firstBlock.exchange (false))
+        epinox::diag::log ("first processBlock, " + juce::String (buffer.getNumChannels()) + " ch, " + juce::String (buffer.getNumSamples()) + " samples");
 
     const int numSamples = buffer.getNumSamples();
     const int numChannels = buffer.getNumChannels();
@@ -351,6 +360,8 @@ bool VoxProcessor::requestGeneration (epinox::GenerationRequest request)
         if (! flag->load())
             return;
 
+        epinox::diag::log (result.ok ? "generation done" : "generation failed");
+
         if (result.ok)
         {
             setClip (result.clip, keyFor (request));
@@ -390,6 +401,7 @@ bool VoxProcessor::requestGeneration (epinox::GenerationRequest request)
 
 void VoxProcessor::rebuildGeneratedVocal (bool clearIfNone)
 {
+    epinox::diag::log ("rebuildGeneratedVocal");
     const auto& s = apvts.state;
 
     if (! static_cast<bool> (s.getProperty (genValid, false)))
@@ -439,7 +451,10 @@ void VoxProcessor::rebuildGeneratedVocal (bool clearIfNone)
 //==============================================================================
 juce::AudioProcessorEditor* VoxProcessor::createEditor()
 {
-    return new VoxEditor (*this);
+    epinox::diag::log ("createEditor");
+    auto* e = new VoxEditor (*this);
+    epinox::diag::log ("editor created");
+    return e;
 }
 
 void VoxProcessor::getStateInformation (juce::MemoryBlock& destData)
@@ -452,6 +467,7 @@ void VoxProcessor::getStateInformation (juce::MemoryBlock& destData)
 
 void VoxProcessor::setStateInformation (const void* data, int sizeInBytes)
 {
+    epinox::diag::log ("setStateInformation " + juce::String (sizeInBytes) + " bytes");
     if (auto xml = getXmlFromBinary (data, sizeInBytes))
     {
         if (xml->hasTagName (apvts.state.getType()))
