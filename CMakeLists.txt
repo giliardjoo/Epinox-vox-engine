@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.22)
 # Link the Microsoft runtime statically so the plugin loads on any Windows PC, without the VC++ redistributable.
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
-project(EPINOX_VOX_ENGINE VERSION 0.19.2 LANGUAGES C CXX)
+project(EPINOX_VOX_ENGINE VERSION 0.19.3 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -16,6 +16,10 @@ FetchContent_Declare(
     GIT_TAG        8.0.4
     GIT_SHALLOW    ON)
 FetchContent_MakeAvailable(JUCE)
+
+# v0.19.3: janela por software no Windows (Direct2D derrubava o Ableton com driver de video antigo)
+include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/EpinoxSoftwareRenderer.cmake)
+epinox_force_software_renderer(${juce_SOURCE_DIR})
 
 if(APPLE)
     set(EPINOX_FORMATS VST3 AU Standalone)
